@@ -1,6 +1,38 @@
 (() => {
   const WORKS = [
     {
+      img: 'assets/mascot-set.jpg',
+      cat: '2D Brand Mascot · Featured',
+      service: '2D Mascot / Character',
+      title: 'Multi-Pose 2D Cartoon Character Pack',
+      desc: 'Consistent multi-pose character sheet designed for brand mascots, sticker packs, packaging, marketing campaigns, and 2D animated shorts.',
+      specs: 'Format: Multi-Pose Vector Set (AI, EPS, SVG, 300 DPI PNG) · Full Commercial Rights'
+    },
+    {
+      img: 'assets/mascot-showcase.jpg',
+      cat: '2D Mascots & Branding',
+      service: '2D Mascot / Character',
+      title: 'Custom 2D Brand Mascot & Character System',
+      desc: 'Original hand-crafted cartoon mascots designed for restaurants, clothing labels, and consumer brands—built cleanly in vectors so they scale anywhere.',
+      specs: 'Tools: Adobe Illustrator & Clip Studio Paint EX · Full Commercial Rights Included'
+    },
+    {
+      img: 'assets/mascot-head.jpg',
+      cat: '2D Brand Mascot',
+      service: '2D Mascot / Character',
+      title: 'Original 2D Character Head Emblem',
+      desc: 'High-impact cartoon character emblem with confident line weights and bold shading crafted for merch patches, stickers, and creator branding.',
+      specs: 'Deliverables: Layered Vector AI/EPS/SVG + Transparent High-Res PNG'
+    },
+    {
+      img: 'assets/mascot-catdog.jpg',
+      cat: '2D Character Illustration',
+      service: '2D Mascot / Character',
+      title: 'Cat & Dog Duo — Custom Vector Illustration',
+      desc: 'Playful original vector character duo tailored for pet brands, greeting cards, packaging, and die-cut vinyl stickers.',
+      specs: 'Tool: Adobe Illustrator · Clean Vector Layers & Print-Ready Colors'
+    },
+    {
       img: 'assets/tracing-1.jpg',
       cat: 'Manual Vector Tracing',
       service: 'Manual Vector Tracing',
@@ -23,38 +55,6 @@
       title: 'Why Print Shops Choose Manual Tracing',
       desc: 'Side-by-side prepress breakdown showing clean anchor points, sharp outer edges, and Pantone/CMYK spot separation readiness for commercial print shops.',
       specs: 'Format: Spot CMYK / Pantone · Ideal for DTF, Screen Print & Laser Engraving'
-    },
-    {
-      img: 'assets/mascot-showcase.jpg',
-      cat: '2D Mascots & Branding',
-      service: '2D Mascot / Character',
-      title: 'Custom 2D Brand Mascot & Character System',
-      desc: 'Original hand-crafted cartoon mascots designed for restaurants, clothing labels, and consumer brands—built cleanly in vectors so they scale anywhere.',
-      specs: 'Tools: Illustrator & Clip Studio Paint · Full Commercial Rights Included'
-    },
-    {
-      img: 'assets/mascot-head.jpg',
-      cat: '2D Mascot',
-      service: '2D Mascot / Character',
-      title: 'Original 2D Character Head Emblem',
-      desc: 'High-impact cartoon character emblem with confident line weights and bold shading crafted for merch patches, stickers, and creator branding.',
-      specs: 'Deliverables: Layered Vector AI/EPS/SVG + Transparent High-Res PNG'
-    },
-    {
-      img: 'assets/mascot-catdog.jpg',
-      cat: '2D Illustration',
-      service: '2D Mascot / Character',
-      title: 'Cat & Dog Duo — Custom Vector Illustration',
-      desc: 'Playful original vector character duo tailored for pet brands, greeting cards, packaging, and die-cut vinyl stickers.',
-      specs: 'Tool: Adobe Illustrator · Clean Vector Layers & Print-Ready Colors'
-    },
-    {
-      img: 'assets/mascot-set.jpg',
-      cat: 'Character Sheet',
-      service: '2D Mascot / Character',
-      title: 'Multi-Pose 2D Cartoon Character Pack',
-      desc: 'Consistent multi-pose character sheet designed for sticker packs, marketing campaigns, educational visuals, and 2D animated shorts.',
-      specs: 'Format: Multi-Pose Vector Set · Ready for Print & 2D Motion'
     },
     {
       img: 'assets/pinterest-strategy.jpg',
@@ -136,8 +136,8 @@
     });
   });
 
-  // Service selection helper (for Quick Brief)
-  let selectedService = 'Manual Vector Tracing';
+  // Service selection helper (2D Mascot default!)
+  let selectedService = '2D Mascot / Character';
   const pills = document.querySelectorAll('#servicePills .pill');
   function setService(val) {
     selectedService = val;
@@ -160,7 +160,7 @@
     const note = (briefNotes?.value || '').trim();
     return note
       ? `Hi Ashikul, I visited your portfolio (aichashiq.github.io). I'm interested in: ${selectedService}.\n\nProject details: ${note}`
-      : `Hi Ashikul, I visited your portfolio (aichashiq.github.io). I'm interested in ${selectedService} — could we discuss a quick project or free test sample?`;
+      : `Hi Ashikul, I visited your portfolio (aichashiq.github.io). I'm interested in ${selectedService} — could we discuss a quick project or sample?`;
   }
 
   if (sendWaBrief) {
