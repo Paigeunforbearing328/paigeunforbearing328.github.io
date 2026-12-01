@@ -1,0 +1,244 @@
+(() => {
+  const WORKS = [
+    {
+      img: 'assets/tracing-1.jpg',
+      cat: 'Manual Vector Tracing',
+      service: 'Manual Vector Tracing',
+      title: 'Low-Res Artwork → Crisp Print-Ready Vector',
+      desc: '100% manual Adobe Illustrator Pen Tool redraw transforming blurry raster art into clean, scalable vector paths ready for DTF, screen printing, and signage.',
+      specs: 'Tool: Adobe Illustrator · Deliverables: AI, EPS, SVG, CMYK PDF, 300 DPI PNG'
+    },
+    {
+      img: 'assets/tracing-2.jpg',
+      cat: 'Manual Vector Tracing',
+      service: 'Manual Vector Tracing',
+      title: 'Detailed Logo & Badge Vector Redraw',
+      desc: 'Rebuilt from a low-resolution file with smooth curves, balanced line weights, and crisp typography ready for embroidery digitization and apparel printing.',
+      specs: 'Tool: Adobe Illustrator · Zero Auto-Trace · Print & Embroidery Ready'
+    },
+    {
+      img: 'assets/vector-showcase.jpg',
+      cat: 'Print Prepress',
+      service: 'Manual Vector Tracing',
+      title: 'Why Print Shops Choose Manual Tracing',
+      desc: 'Side-by-side prepress breakdown showing clean anchor points, sharp outer edges, and Pantone/CMYK spot separation readiness for commercial print shops.',
+      specs: 'Format: Spot CMYK / Pantone · Ideal for DTF, Screen Print & Laser Engraving'
+    },
+    {
+      img: 'assets/mascot-showcase.jpg',
+      cat: '2D Mascots & Branding',
+      service: '2D Mascot / Character',
+      title: 'Custom 2D Brand Mascot & Character System',
+      desc: 'Original hand-crafted cartoon mascots designed for restaurants, clothing labels, and consumer brands—built cleanly in vectors so they scale anywhere.',
+      specs: 'Tools: Illustrator & Clip Studio Paint · Full Commercial Rights Included'
+    },
+    {
+      img: 'assets/mascot-head.jpg',
+      cat: '2D Mascot',
+      service: '2D Mascot / Character',
+      title: 'Original 2D Character Head Emblem',
+      desc: 'High-impact cartoon character emblem with confident line weights and bold shading crafted for merch patches, stickers, and creator branding.',
+      specs: 'Deliverables: Layered Vector AI/EPS/SVG + Transparent High-Res PNG'
+    },
+    {
+      img: 'assets/mascot-catdog.jpg',
+      cat: '2D Illustration',
+      service: '2D Mascot / Character',
+      title: 'Cat & Dog Duo — Custom Vector Illustration',
+      desc: 'Playful original vector character duo tailored for pet brands, greeting cards, packaging, and die-cut vinyl stickers.',
+      specs: 'Tool: Adobe Illustrator · Clean Vector Layers & Print-Ready Colors'
+    },
+    {
+      img: 'assets/mascot-set.jpg',
+      cat: 'Character Sheet',
+      service: '2D Mascot / Character',
+      title: 'Multi-Pose 2D Cartoon Character Pack',
+      desc: 'Consistent multi-pose character sheet designed for sticker packs, marketing campaigns, educational visuals, and 2D animated shorts.',
+      specs: 'Format: Multi-Pose Vector Set · Ready for Print & 2D Motion'
+    },
+    {
+      img: 'assets/pinterest-strategy.jpg',
+      cat: 'Pinterest Marketing & Pin Design',
+      service: 'Pinterest Marketing & Pin Design',
+      title: '3-Angle 1000×1500 Pinterest Pin System',
+      desc: 'Turning one product into 3 scroll-stopping vertical Pinterest Pin angles (Lifestyle, Benefit Checklist, Seasonal Offer) optimized for US/UK Pinterest search.',
+      specs: 'Size: 1000×1500 (2:3) · Includes SEO Pin Titles, Descriptions & Alt Text'
+    },
+    {
+      img: 'assets/pinterest-redesign.jpg',
+      cat: 'Pinterest Pin Redesign',
+      service: 'Pinterest Marketing & Pin Design',
+      title: 'Plain Product Photo → High-CTR Vertical Pin',
+      desc: 'Before-and-after Pin conversion redesign with clear mobile typography, strong contrast, and click-worthy value hooks for e-commerce & Etsy sellers.',
+      specs: 'Proven Organic Growth: 95 → 1.9k+ Monthly Views on @aichashiq'
+    },
+    {
+      img: 'assets/tshirt-1.jpg',
+      cat: 'Apparel & Merch',
+      service: 'Apparel & Sticker Graphics',
+      title: 'Custom Vector T-Shirt & Hoodie Graphic',
+      desc: 'Print-ready apparel graphic engineered with clean vector shapes and bold contrast for crisp DTF and screen-print production.',
+      specs: 'Deliverables: Print-Ready Vector + 300 DPI Transparent PNG'
+    },
+    {
+      img: 'assets/tshirt-2.jpg',
+      cat: 'Apparel & Merch',
+      service: 'Apparel & Sticker Graphics',
+      title: 'Bold Streetwear & Print-Ready Merch Art',
+      desc: 'Original graphic design built cleanly in vectors so typography and outlines print razor-sharp across hoodies, tees, and tote bags.',
+      specs: 'Format: Outlined Fonts · Color-Separated Vector Ready'
+    },
+    {
+      img: 'assets/sticker-checklist.jpg',
+      cat: 'Sticker & Print Prepress',
+      service: 'Apparel & Sticker Graphics',
+      title: '4-Rule Manufacturer Vector Checklist',
+      desc: 'Production checklist covering manual Pen Tool paths, CMYK/Pantone spot separation, 0.125" bleed + die-cut contour line, and outlined fonts.',
+      specs: 'Built for Print Shops, Sticker Makers & Apparel Founders'
+    }
+  ];
+
+  // Year
+  const yearEl = document.getElementById('yearNow');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  // Mobile Menu
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileNav = document.getElementById('mobileNav');
+  if (menuToggle && mobileNav) {
+    menuToggle.addEventListener('click', () => {
+      const open = !mobileNav.hidden;
+      mobileNav.hidden = open;
+      menuToggle.setAttribute('aria-expanded', String(!open));
+    });
+    mobileNav.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        mobileNav.hidden = true;
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // Portfolio Filter
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.work-card');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.filter;
+      filterBtns.forEach(b => {
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-selected', String(b === btn));
+      });
+      cards.forEach(c => {
+        const show = cat === 'all' || c.dataset.cat === cat;
+        c.classList.toggle('is-hidden', !show);
+      });
+    });
+  });
+
+  // Service selection helper (for Quick Brief)
+  let selectedService = 'Manual Vector Tracing';
+  const pills = document.querySelectorAll('#servicePills .pill');
+  function setService(val) {
+    selectedService = val;
+    pills.forEach(p => p.classList.toggle('active', p.dataset.val === val));
+  }
+  pills.forEach(p => p.addEventListener('click', () => setService(p.dataset.val)));
+
+  document.querySelectorAll('[data-select-service]').forEach(link => {
+    link.addEventListener('click', () => {
+      setService(link.dataset.selectService);
+    });
+  });
+
+  // Quick Brief WhatsApp & Email actions
+  const briefNotes = document.getElementById('briefNotes');
+  const sendWaBrief = document.getElementById('sendWaBrief');
+  const sendEmailBrief = document.getElementById('sendEmailBrief');
+
+  function buildMessage() {
+    const note = (briefNotes?.value || '').trim();
+    return note
+      ? `Hi Ashikul, I visited your portfolio (aichashiq.github.io). I'm interested in: ${selectedService}.\n\nProject details: ${note}`
+      : `Hi Ashikul, I visited your portfolio (aichashiq.github.io). I'm interested in ${selectedService} — could we discuss a quick project or free test sample?`;
+  }
+
+  if (sendWaBrief) {
+    sendWaBrief.addEventListener('click', () => {
+      const url = `https://wa.me/8801615421013?text=${encodeURIComponent(buildMessage())}`;
+      window.open(url, '_blank', 'noopener');
+    });
+  }
+
+  if (sendEmailBrief) {
+    sendEmailBrief.addEventListener('click', () => {
+      const subj = `Project Inquiry: ${selectedService}`;
+      window.location.href = `mailto:aichashiq@gmail.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(buildMessage())}`;
+    });
+  }
+
+  // Copy Email button
+  const copyBtn = document.getElementById('copyEmailBtn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      const email = copyBtn.dataset.email || 'aichashiq@gmail.com';
+      try {
+        await navigator.clipboard.writeText(email);
+        copyBtn.textContent = 'Copied ✓';
+        setTimeout(() => (copyBtn.textContent = 'Copy Email'), 2000);
+      } catch {
+        window.prompt('Copy email address:', email);
+      }
+    });
+  }
+
+  // Lightbox
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbCat = document.getElementById('lbCat');
+  const lbTitle = document.getElementById('lbTitle');
+  const lbDesc = document.getElementById('lbDesc');
+  const lbSpecs = document.getElementById('lbSpecs');
+  const lbHireBtn = document.getElementById('lbHireBtn');
+  const lbNextBtn = document.getElementById('lbNextBtn');
+  const lbClose = document.getElementById('lbClose');
+  const lbBackdrop = document.getElementById('lbBackdrop');
+  let activeIdx = 0;
+
+  function openLightbox(idx) {
+    activeIdx = ((idx % WORKS.length) + WORKS.length) % WORKS.length;
+    const w = WORKS[activeIdx];
+    lbImg.src = w.img;
+    lbImg.alt = w.title;
+    lbCat.textContent = w.cat;
+    lbTitle.textContent = w.title;
+    lbDesc.textContent = w.desc;
+    lbSpecs.textContent = w.specs;
+    lbHireBtn.onclick = () => {
+      setService(w.service);
+      closeLightbox();
+    };
+    lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lightbox.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('[data-lightbox]').forEach(el => {
+    el.addEventListener('click', () => openLightbox(Number(el.dataset.lightbox)));
+  });
+
+  if (lbNextBtn) lbNextBtn.addEventListener('click', () => openLightbox(activeIdx + 1));
+  if (lbClose) lbClose.addEventListener('click', closeLightbox);
+  if (lbBackdrop) lbBackdrop.addEventListener('click', closeLightbox);
+
+  document.addEventListener('keydown', e => {
+    if (lightbox.hidden) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowRight') openLightbox(activeIdx + 1);
+    if (e.key === 'ArrowLeft') openLightbox(activeIdx - 1);
+  });
+})();
