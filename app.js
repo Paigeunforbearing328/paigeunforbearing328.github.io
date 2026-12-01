@@ -213,6 +213,25 @@
     });
   }
 
+  // Smooth Scroll-Reveal Animations (Studio Grade, Respects Reduced Motion)
+  const revealTargets = document.querySelectorAll('.work-card, .service-card, .about-portrait-card, .timeline-item, .cred-card, .hire-panel, .neon-callout');
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reducedMotion && 'IntersectionObserver' in window) {
+    revealTargets.forEach((el, idx) => {
+      el.classList.add('reveal');
+      el.style.transitionDelay = `${(idx % 3) * 55}ms`;
+    });
+    const io = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    revealTargets.forEach(el => io.observe(el));
+  }
+
   // Lightbox
   const lightbox = document.getElementById('lightbox');
   const lbImg = document.getElementById('lbImg');

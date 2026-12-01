@@ -1516,7 +1516,147 @@ h2 {
   .theme-label { display: none; }
 }
 
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes spinBeam {
+  to { --beam-angle: 360deg; }
+}
+
+@keyframes pulseDot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.55); }
+  50% { box-shadow: 0 0 0 7px rgba(56, 189, 248, 0); }
+}
+
+@keyframes statusPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.48); }
+  50% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+}
+
+.status-dot {
+  animation: statusPulse 2.4s ease-in-out infinite;
+}
+
+/* Smooth Scroll-Reveal Motion */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Neon Animated Border Callout for Zero Lock-In Policy */
+.hire-head-stack {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1.35rem;
+}
+
+.neon-callout {
+  position: relative;
+  padding: 2px;
+  border-radius: 16px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    rgba(56, 189, 248, 0.14) 0deg,
+    rgba(59, 130, 246, 0.25) 75deg,
+    #38BDF8 125deg,
+    #60A5FA 155deg,
+    #F43F5E 185deg,
+    rgba(59, 130, 246, 0.22) 235deg,
+    rgba(56, 189, 248, 0.14) 360deg
+  );
+  animation: spinBeam 4.8s linear infinite;
+  box-shadow: 0 0 28px -8px rgba(56, 189, 248, 0.42), 0 14px 32px -16px rgba(2, 6, 23, 0.7);
+}
+
+.neon-callout::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 18px;
+  background: inherit;
+  filter: blur(12px);
+  opacity: 0.38;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.neon-callout-inner {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(135deg, #101A2F 0%, #152340 100%);
+  border-radius: 14px;
+  padding: 1.15rem 1.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.25rem;
+}
+
+.neon-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #7DD3FC;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  padding: 0.32rem 0.7rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.neon-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #38BDF8;
+  animation: pulseDot 2s ease-in-out infinite;
+}
+
+.neon-text {
+  margin: 0;
+  flex: 1;
+  min-width: 260px;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: #E2E8F0;
+}
+.neon-text strong {
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+/* Primary CTA subtle sheen on hover */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.22) 50%, transparent 100%);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+.btn-primary:hover::after { left: 140%; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
