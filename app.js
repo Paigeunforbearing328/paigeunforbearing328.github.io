@@ -102,6 +102,27 @@
   const yearEl = document.getElementById('yearNow');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
+  // Dual Studio Theme Toggle (Light / Dark)
+  const themeToggle = document.getElementById('themeToggle');
+  const themeLabel = document.getElementById('themeLabel');
+  function syncThemeUI() {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    if (themeLabel) themeLabel.textContent = isDark ? 'Light' : 'Dark';
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-pressed', String(isDark));
+      themeToggle.setAttribute('aria-label', isDark ? 'Switch to Light studio theme' : 'Switch to Dark studio theme');
+    }
+  }
+  syncThemeUI();
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('aichashiq_theme', next); } catch {}
+      syncThemeUI();
+    });
+  }
+
   // Mobile Menu
   const menuToggle = document.getElementById('menuToggle');
   const mobileNav = document.getElementById('mobileNav');
