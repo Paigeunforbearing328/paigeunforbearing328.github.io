@@ -98,6 +98,60 @@
     }
   ];
 
+  // Ultra-Fast Studio Preloader (0% -> 100% in ~0.85s)
+  const loader = document.getElementById('studioLoader');
+  const loaderBar = document.getElementById('loaderBar');
+  const loaderPct = document.getElementById('loaderPct');
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (loader) {
+    if (prefersReduced) {
+      loader.classList.add('is-done');
+    } else {
+      let pct = 0;
+      const start = performance.now();
+      const duration = 780;
+      function tick(now) {
+        const progress = Math.min(1, (now - start) / duration);
+        // Smooth ease-out curve from 0 to 100
+        pct = Math.round((1 - Math.pow(1 - progress, 3)) * 100);
+        if (loaderBar) loaderBar.style.width = `${pct}%`;
+        if (loaderPct) loaderPct.textContent = `${pct}%`;
+        if (progress < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          setTimeout(() => loader.classList.add('is-done'), 140);
+        }
+      }
+      requestAnimationFrame(tick);
+      setTimeout(() => loader.classList.add('is-done'), 1600);
+    }
+  }
+
+  // Live Scroll Progress Bar + Active Scroll-Spy Header Nav
+  const scrollProg = document.getElementById('scrollProgress');
+  const navAnchors = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+  const spySections = navAnchors
+    .map(a => document.querySelector(a.getAttribute('href')))
+    .filter(Boolean);
+
+  function onScroll() {
+    const doc = document.documentElement;
+    const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+    if (scrollProg) {
+      scrollProg.style.width = `${Math.min(100, (window.scrollY / maxScroll) * 100)}%`;
+    }
+    let activeId = '';
+    const offset = window.scrollY + 140;
+    for (const sec of spySections) {
+      if (sec.offsetTop <= offset) activeId = sec.id;
+    }
+    navAnchors.forEach(a => {
+      a.classList.toggle('active-link', a.getAttribute('href') === `#${activeId}`);
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
   // Year
   const yearEl = document.getElementById('yearNow');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());

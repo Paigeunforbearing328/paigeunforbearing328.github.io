@@ -28,11 +28,31 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
+  <!-- Ultra-Fast Studio Preloader (0% -> 100% in ~0.85s, once per session) -->
+  <div class="studio-loader" id="studioLoader" aria-hidden="true">
+    <div class="loader-box">
+      <div class="loader-mark">
+        <span class="handle tl"></span><span class="handle tr"></span>
+        <span class="handle bl"></span><span class="handle br"></span>
+        A
+      </div>
+      <div class="loader-meta">
+        <strong>MD Ashikul Islam</strong>
+        <span>2D Brand Mascot &amp; Vector Studio</span>
+      </div>
+      <div class="loader-bar-track">
+        <div class="loader-bar-fill" id="loaderBar"></div>
+      </div>
+      <div class="loader-pct" id="loaderPct">0%</div>
+    </div>
+  </div>
+
   <div class="cmyk-bar" aria-hidden="true">
     <span class="c"></span><span class="m"></span><span class="y"></span><span class="k"></span>
+    <span class="scroll-progress" id="scrollProgress"></span>
   </div>
 
   <header class="site-header">
@@ -813,6 +833,11 @@
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <a class="floating-wa" href="https://wa.me/8801615421013?text=Hi%20Ashikul%2C%20I%20visited%20your%20portfolio%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="Chat directly on WhatsApp">
+    <span class="fwa-dot" aria-hidden="true"></span>
+    <span>WhatsApp Direct</span>
+  </a>
+
+  <script src="app.js?v=3"></script>
 </body>
 </html>
