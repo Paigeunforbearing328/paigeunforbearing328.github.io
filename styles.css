@@ -366,24 +366,30 @@ h1 {
 .designer-chip {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.72rem;
+  text-decoration: none;
 }
 .designer-chip img {
-  width: 46px;
-  height: 46px;
+  width: 58px;
+  height: 58px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid var(--cobalt);
+  object-position: center top;
+  border: 2.5px solid var(--cobalt);
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.18);
+  transition: transform 0.16s ease;
 }
+.designer-chip:hover img { transform: scale(1.06); }
 .designer-chip strong {
   display: block;
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 0.95rem;
+  font-size: 0.98rem;
   line-height: 1.15;
 }
 .designer-chip span {
-  font-size: 0.76rem;
-  color: var(--muted);
+  font-size: 0.77rem;
+  color: var(--cobalt);
+  font-weight: 600;
 }
 
 .spec-pill {
@@ -418,16 +424,26 @@ h1 {
 }
 .proof-main-shot:hover img, .sub-shot:hover img { transform: scale(1.03); }
 
-.shot-badge {
-  position: absolute;
-  left: 10px;
-  bottom: 10px;
-  background: rgba(15, 23, 42, 0.88);
+.shot-caption-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--ink);
   color: #fff;
+  font-size: 0.76rem;
+}
+.shot-caption-bar strong {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+}
+.shot-caption-bar em {
+  font-style: normal;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.72rem;
-  padding: 0.3rem 0.6rem;
-  border-radius: 6px;
+  font-size: 0.7rem;
+  color: #93C5FD;
+  white-space: nowrap;
 }
 
 .proof-sub-shots {
@@ -751,6 +767,108 @@ h2 {
   text-decoration: none;
 }
 .portfolio-more a:hover { text-decoration: underline; }
+
+/* MEET YOUR DESIGNER — PROMINENT PORTRAIT CARD */
+.about-portrait-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 1.65rem;
+  box-shadow: var(--shadow-lg);
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 1.85rem;
+  align-items: center;
+  margin-bottom: 1.8rem;
+}
+
+.portrait-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+.portrait-wrap img {
+  width: 220px;
+  height: 220px;
+  border-radius: 16px;
+  object-fit: cover;
+  object-position: center top;
+  border: 3px solid var(--cobalt);
+  box-shadow: 0 14px 28px -12px rgba(29, 78, 216, 0.32);
+}
+.portrait-verified {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: var(--green);
+  background: rgba(5, 150, 105, 0.1);
+  border: 1px solid rgba(5, 150, 105, 0.25);
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+}
+
+.portrait-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.65rem;
+}
+.portrait-header h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.45rem;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+.loc-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--cobalt-dark);
+  background: var(--cobalt-soft);
+  border: 1px solid #BFDBFE;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+}
+.portrait-bio {
+  margin: 0 0 1.2rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.portrait-bio strong { color: var(--ink); }
+
+.process-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.proc-step {
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem 0.85rem;
+}
+.proc-step span {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.67rem;
+  font-weight: 600;
+  color: var(--cobalt);
+}
+.proc-step strong {
+  display: block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.9rem;
+  margin: 0.12rem 0;
+}
+.proc-step small {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.35;
+}
 
 /* EXPERIENCE & EDUCATION */
 .exp-grid {
@@ -1270,9 +1388,11 @@ h2 {
 
 /* Responsive */
 @media (max-width: 980px) {
-  .hero-grid, .exp-grid, .hire-grid, .lb-content {
+  .hero-grid, .exp-grid, .hire-grid, .lb-content, .about-portrait-card {
     grid-template-columns: 1fr;
   }
+  .portrait-wrap img { width: 190px; height: 190px; }
+  .process-strip { grid-template-columns: 1fr; }
   .services-grid, .portfolio-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
