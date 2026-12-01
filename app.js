@@ -238,8 +238,35 @@
       : `Hi Ashikul, I visited your portfolio (aichashiq.github.io). I'm interested in ${selectedService} — could we discuss a quick project or sample?`;
   }
 
+  // GA4 Conversion Event Helper (tracks WhatsApp, Email, Contra, Upwork, Fiverr & Portfolio clicks)
+  function trackEvent(name, params = {}) {
+    try {
+      if (typeof window.gtag === 'function') window.gtag('event', name, params);
+    } catch {}
+  }
+
+  document.querySelectorAll('a[href*="wa.me/"]').forEach(a => {
+    a.addEventListener('click', () => trackEvent('hire_click', { platform: 'whatsapp' }));
+  });
+  document.querySelectorAll('a[href^="mailto:"]').forEach(a => {
+    a.addEventListener('click', () => trackEvent('hire_click', { platform: 'email' }));
+  });
+  document.querySelectorAll('a[href*="contra.com"]').forEach(a => {
+    a.addEventListener('click', () => trackEvent('hire_click', { platform: 'contra' }));
+  });
+  document.querySelectorAll('a[href*="upwork.com"]').forEach(a => {
+    a.addEventListener('click', () => trackEvent('hire_click', { platform: 'upwork' }));
+  });
+  document.querySelectorAll('a[href*="fiverr.com"]').forEach(a => {
+    a.addEventListener('click', () => trackEvent('hire_click', { platform: 'fiverr' }));
+  });
+  document.querySelectorAll('a[href*="linkedin.com"]').forEach(a => {
+    a.addEventListener('click', () => trackEvent('social_click', { platform: 'linkedin' }));
+  });
+
   if (sendWaBrief) {
     sendWaBrief.addEventListener('click', () => {
+      trackEvent('brief_submit', { channel: 'whatsapp', service: selectedService });
       const url = `https://wa.me/8801615421013?text=${encodeURIComponent(buildMessage())}`;
       window.open(url, '_blank', 'noopener');
     });
@@ -247,6 +274,7 @@
 
   if (sendEmailBrief) {
     sendEmailBrief.addEventListener('click', () => {
+      trackEvent('brief_submit', { channel: 'email', service: selectedService });
       const subj = `Project Inquiry: ${selectedService}`;
       window.location.href = `mailto:aichashiq@gmail.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(buildMessage())}`;
     });

@@ -506,27 +506,13 @@ h1 {
   margin: 0 0 1.2rem;
 }
 
-/* Signature Illustrator Vector Bounding Box around headline phrase */
-.vector-word {
-  position: relative;
-  display: inline-block;
-  padding: 0.02em 0.18em;
-  color: var(--cobalt);
-  background: var(--vector-bg);
-  border: 1.5px solid var(--cobalt);
-  border-radius: 3px;
+/* Clean Editorial Accent Headline Phrase (no box/border) */
+.hero-accent {
+  background: linear-gradient(120deg, var(--cobalt) 0%, #0EA5E9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
-.v-dot {
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  background: var(--handle-fill);
-  border: 1.5px solid var(--cobalt);
-}
-.v-dot.tl { top: -4px; left: -4px; }
-.v-dot.tr { top: -4px; right: -4px; }
-.v-dot.bl { bottom: -4px; left: -4px; }
-.v-dot.br { bottom: -4px; right: -4px; border-color: var(--magenta); }
 
 .hero-lead {
   font-size: 1.03rem;
